@@ -1,0 +1,34 @@
+<h2>Post a New Job</h2>
+
+<% if (errors && errors.length) { %>
+  <div class="alert">
+    <ul>
+      <% errors.forEach(e => { %>
+        <li><%= e %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<form method="post" action="/jobs" class="form">
+  <label>Description (max 16KB)
+    <textarea name="description" rows="6" maxlength="16384" required><%= values.description || '' %></textarea>
+  </label>
+  <label>Requirements (max 16KB)
+    <textarea name="requirements" rows="6" maxlength="16384" required><%= values.requirements || '' %></textarea>
+  </label>
+  <div class="grid">
+    <label>Poster Name
+      <input type="text" name="poster_name" value="<%= values.poster_name || '' %>" required />
+    </label>
+    <label>Poster Contact
+      <input type="text" name="poster_contact" value="<%= values.poster_contact || '' %>" required />
+    </label>
+  </div>
+  <label>Expiration
+    <input type="datetime-local" name="expires_at" value="<%= values.expires_at || '' %>" required />
+  </label>
+  <button class="btn" type="submit">Publish Job</button>
+</form>
+
+

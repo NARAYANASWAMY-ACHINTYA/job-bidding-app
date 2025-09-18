@@ -1,0 +1,35 @@
+<section>
+  <h2>Most Recent Jobs</h2>
+  <div class="cards">
+    <% recentJobs.forEach(j => { %>
+      <a class="card" href="/jobs/<%= j.id %>">
+        <h3>Job #<%= j.id %></h3>
+        <p><%= j.description.substring(0, 140) %><%= j.description.length > 140 ? '…' : '' %></p>
+        <div class="meta">
+          <span>Bids: <strong><%= j.bid_count || 0 %></strong></span>
+          <span>Lowest: <strong><%= j.lowest_bid_cents!=null? '$'+fromCents(j.lowest_bid_cents) : '—' %></strong></span>
+          <span>Expires: <span data-expires-at="<%= j.expires_at %>"></span></span>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<section>
+  <h2>Most Active Open Jobs</h2>
+  <div class="cards">
+    <% activeJobs.forEach(j => { %>
+      <a class="card" href="/jobs/<%= j.id %>">
+        <h3>Job #<%= j.id %></h3>
+        <p><%= j.description.substring(0, 140) %><%= j.description.length > 140 ? '…' : '' %></p>
+        <div class="meta">
+          <span>Bids: <strong><%= j.bid_count || 0 %></strong></span>
+          <span>Lowest: <strong><%= j.lowest_bid_cents!=null? '$'+fromCents(j.lowest_bid_cents) : '—' %></strong></span>
+          <span>Expires: <span data-expires-at="<%= j.expires_at %>"></span></span>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+
